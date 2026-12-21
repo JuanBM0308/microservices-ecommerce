@@ -4,3 +4,8 @@ spring:
   threads:
     virtual:
       enabled: true
+  data:
+    mongodb:
+      uri: mongodb://root:password@localhost:27018/product-db?authSource=admin
+server:
+  port: 8080
