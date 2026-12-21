@@ -1,0 +1,29 @@
+services:
+  # 1. Servicio de base de datos
+  mongodb:
+    image: mongo:9.0
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongo_data:/data/db # <-- Se guardan los datos
+
+  # 2. Product service (Nuestro servicio de productos)
+  product-service:
+    build: . # <-- Usa el Dockerfile de la imagen personalizada en la carpeta actual
+    image: microservices-ecommerce/product-service:latest
+    container_name: product-service
+    ports:
+      - "8080:8080"
+    environment:
+      # Se sobreescribe la config de Spring para usar Docker
+      # Usamos 'mongodb' en lugar de 'localhost'
+      - SPRING_DATA_MONGODB_URI=mongodb://root:password@mongodb:27017/product-db?authSource=admin
+    depends_on:
+      - mongodb # <-- Espera mientras ld DB arranca primero
+
+volumes:
+  mongo_data: # <-- se declara el volumen persistente
