@@ -9,6 +9,6 @@ public interface ProductService {
     ProductResponseDTO createProduct(ProductRequestDTO productRequestDTO);
     List<ProductResponseDTO> getProducts();
     ProductResponseDTO getProductById(String id);
-    ProductResponseDTO updateProductById(String id, ProductRequestDTO productRequestDTO);
-    void deleteProductById(String id);
+    ProductResponseDTO updateProduct(String id, ProductRequestDTO productRequestDTO);
+    void deleteProduct(String id);
 }

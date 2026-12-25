@@ -5,6 +5,7 @@ import com.ecommerce.product_service.dto.ProductResponseDTO;
 import com.ecommerce.product_service.model.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
@@ -13,4 +14,6 @@ public interface ProductMapper {
     Product toModel(ProductRequestDTO productRequestDTO);
 
     ProductResponseDTO toDTO(Product product);
+
+    void updateModelFromRequest(ProductRequestDTO productRequestDTO, @MappingTarget Product product);
 }
