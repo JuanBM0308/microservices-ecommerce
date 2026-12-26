@@ -1,11 +1,6 @@
 package com.ecommerce.product_service.dto;
 
-import jakarta.validation.constraints.DecimalMax;
-import jakarta.validation.constraints.Digits;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 
@@ -13,6 +8,9 @@ public record ProductRequestDTO(
 
     @NotBlank(message = "The name of the product is required")
     @Size(min = 2, max = 120, message = "The name must be between 2 and 120 characters")
+    @Pattern(
+            regexp = "^[^\\p{Cntrl}]*$",
+            message = "The name cannot contain control characters")
     String name,
 
     @Size(max = 1000, message = "The description cannot exceed 1000 characters")

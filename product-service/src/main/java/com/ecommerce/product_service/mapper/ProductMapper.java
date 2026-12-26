@@ -5,15 +5,22 @@ import com.ecommerce.product_service.dto.ProductResponseDTO;
 import com.ecommerce.product_service.model.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel = "spring")
+@Mapper(
+    componentModel = MappingConstants.ComponentModel.SPRING,
+    unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface ProductMapper {
 
-    @Mapping(target = "id", ignore = true)
-    Product toModel(ProductRequestDTO productRequestDTO);
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "isActive", constant = "true")
+  Product toModel(ProductRequestDTO productRequestDTO);
 
-    ProductResponseDTO toDTO(Product product);
+  ProductResponseDTO toDTO(Product product);
 
-    void updateModelFromRequest(ProductRequestDTO productRequestDTO, @MappingTarget Product product);
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "active", ignore = true)
+  void updateModelFromRequest(ProductRequestDTO productRequestDTO, @MappingTarget Product product);
 }

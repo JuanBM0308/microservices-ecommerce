@@ -1,0 +1,11 @@
+spring:
+  mongodb:
+    host: localhost
+    port: 27017
+    database: product-test-db
+    username: test
+    password: test
+    authentication-database: admin
+
+server:
+  port: 0

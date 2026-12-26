@@ -9,7 +9,7 @@ import lombok.Setter;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document(value = "product")
+@Document(collection = "product")
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -21,4 +21,5 @@ public class Product {
   private String name;
   private String description;
   private BigDecimal price;
+  private boolean isActive;
 }
