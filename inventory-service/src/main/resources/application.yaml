@@ -1,3 +1,15 @@
 spring:
   application:
     name: inventory-service
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:mariadb://${MARIADB_HOST:localhost}:${MARIADB_PORT:3333}/${MARIADB_DATABASE:inventory-db}
+    username: ${MARIADB_USER:inventory_user}
+    password: ${MARIADB_PASSWORD:inventory_password}
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
