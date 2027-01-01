@@ -12,7 +12,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -22,7 +21,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
-@Validated
 @RestController
 @RequestMapping(value = "/api/v1/orders", produces = MediaType.APPLICATION_JSON_VALUE)
 @RequiredArgsConstructor
@@ -54,8 +52,9 @@ public class OrderController {
     return ResponseEntity.ok(orderService.getById(id));
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<Void> delete(@PathVariable @Positive Long id) {
+  @DeleteMapping("/{id}/permanent")
+  public ResponseEntity<Void> delete(
+      @PathVariable @Positive(message = "The id must be greater than zero") Long id) {
     orderService.delete(id);
     return ResponseEntity.noContent().build();
   }

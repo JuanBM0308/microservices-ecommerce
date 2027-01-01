@@ -14,7 +14,6 @@ import lombok.Setter;
 @NoArgsConstructor
 public class OrderRequestDTO {
 
-  @Valid
   @NotEmpty(message = "The order should contain minimum one item")
-  private List<OrderLineItemsRequestDTO> orderLineItemsRequestDtoList;
+  private List<@Valid OrderLineItemsRequestDTO> orderLineItemsRequestDtoList;
 }

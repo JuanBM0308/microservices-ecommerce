@@ -24,6 +24,7 @@ public interface OrderMapper {
   @Mapping(target = "id", ignore = true)
   OrderLineItems toOrderLineItems(OrderLineItemsRequestDTO orderLineItemsRequestDTO);
 
+  @Mapping(target = "orderLineItemsResponseDtoList", source = "orderLineItemsList")
   OrderResponseDTO toOrderResponseDTO(Order order);
 
   OrderLineItemsResponseDTO toOrderLineItemsResponseDTO(OrderLineItems orderLineItems);
