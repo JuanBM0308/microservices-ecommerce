@@ -28,6 +28,8 @@ public class GlobalControllerAdvice extends ResponseEntityExceptionHandler {
       URI.create("https://ecommerce.com/jba/bad-request");
   private static final URI UNEXPECTED_ERROR_TYPE =
       URI.create("https://ecommerce.com/jba/unexpected-error");
+  private static final URI INSUFFICIENT_STOCK_TYPE =
+      URI.create("https://ecommerce.com/jba/insufficient-stock");
 
   @ExceptionHandler(ResourceNotFoundException.class)
   public ResponseEntity<Object> handleResourceNotFoundException(
@@ -96,6 +98,22 @@ public class GlobalControllerAdvice extends ResponseEntityExceptionHandler {
 
     return handleExceptionInternal(
         ex, problemDetail, new HttpHeaders(), HttpStatus.INTERNAL_SERVER_ERROR, request);
+  }
+
+  @ExceptionHandler(InsufficientStockException.class)
+  public ResponseEntity<Object> handleInsufficientStockException(
+      InsufficientStockException ex, WebRequest request) {
+    log.warn(
+        "Insufficient stock - path={}, message={}", request.getDescription(false), ex.getMessage());
+
+    ProblemDetail problemDetail =
+        ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    problemDetail.setTitle("Insufficient stock");
+    problemDetail.setType(INSUFFICIENT_STOCK_TYPE);
+    problemDetail.setProperty("sku", ex.getSku());
+
+    return handleExceptionInternal(
+        ex, problemDetail, new HttpHeaders(), HttpStatus.CONFLICT, request);
   }
 
   @Override
