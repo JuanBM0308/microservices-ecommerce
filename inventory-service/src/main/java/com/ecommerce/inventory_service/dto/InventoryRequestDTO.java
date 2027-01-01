@@ -21,9 +21,6 @@ public class InventoryRequestDTO {
 
   @NotBlank(message = "The SKU is mandatory and cannot be blank")
   @Size(min = 3, max = 64, message = "The SKU must be between 3 and 64 characters")
-  @Pattern(
-      regexp = "^[A-Za-z0-9._-]+$",
-      message = "The SKU can only contain letters, numbers, dots, underscores, and hyphens")
   private String sku;
 
   @NotNull(message = "The quantity is mandatory")

@@ -5,7 +5,6 @@ import com.ecommerce.inventory_service.dto.InventoryResponseDTO;
 import com.ecommerce.inventory_service.service.InventoryService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Positive;
 import java.net.URI;
 import lombok.RequiredArgsConstructor;
@@ -34,16 +33,13 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 @RequiredArgsConstructor
 public class InventoryController {
 
-  private static final String SKU_PATTERN = "^[A-Za-z0-9._-]{3,64}$";
-  private static final String INVALID_SKU_MESSAGE =
-      "The SKU must be 3-64 characters and contain only letters, numbers, dots, underscores, or hyphens";
   private static final String INVALID_ID_MESSAGE = "The id must be a positive number";
 
   private final InventoryService inventoryService;
 
   @GetMapping("/{sku}")
   public boolean isInStock(
-      @PathVariable @Pattern(regexp = SKU_PATTERN, message = INVALID_SKU_MESSAGE) String sku,
+      @PathVariable String sku,
       @RequestParam @Min(value = 1, message = "The requested quantity must be at least 1")
           Integer quantity) {
     return inventoryService.isInStock(sku, quantity);
